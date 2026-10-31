@@ -1,127 +1,72 @@
-# Kavinda Supun — Portfolio
+# Kavinda Supun — Software & AI Engineering
 
-## Overview
+Personal portfolio for Kavinda Supun Dissanayake, a Software Engineer at Idasara Digital (Pvt) Ltd and independent Freelance AI Engineer in Sri Lanka.
 
-The personal portfolio of Kavinda Supun Dissanayake, a Software Engineer and AI Engineer based in Sri Lanka. The site presents selected engineering work, professional experience, technical capabilities, and freelance services for software and AI solutions.
+Canonical website: https://kavindasupun-dev.vercel.app/
 
-Live portfolio: [kavindasupun-dev.vercel.app](https://kavindasupun-dev.vercel.app/)
+## Local development
 
-## Professional Focus
+Run commands from `frontend/`:
 
-- Software, backend, and API engineering
-- Full-stack web and Flutter mobile applications
-- Agentic AI and retrieval-augmented generation
-- Business systems and workflow automation
-- Deployment-minded, security-focused engineering
-
-## Design Philosophy
-
-The interface uses a restrained Liquid Glass-inspired visual system: translucent material is reserved for navigation, important controls, featured work, and calls to action. Solid surfaces carry longer content for dependable contrast and readability. The palette uses warm neutral surfaces and muted sage accents in light mode, with graphite surfaces and warm off-white text in dark mode.
-
-## Technology Stack
-
-- React 19
-- Vite 7
-- Tailwind CSS 4
-- Framer Motion
-- CSS custom properties
-- Inline SVG icons
-
-The project intentionally remains a small single-page frontend without a router, backend, authentication service, database, CMS, or contact-form service.
-
-## Project Structure
-
-```text
-frontend/
-├── public/                 Static public assets
-├── src/
-│   ├── assets/             Portfolio imagery
-│   ├── components/         Page sections and reusable UI
-│   ├── content/            Centralized portfolio content
-│   ├── hooks/              Theme behavior
-│   ├── projects/           Long-form project documents
-│   ├── App.jsx             Page composition and active navigation
-│   ├── index.css           Theme tokens and visual system
-│   └── main.jsx            React entry point
-├── index.html              SEO and document metadata
-├── package.json            Scripts and dependencies
-└── vite.config.js          Vite, React, and Tailwind configuration
-```
-
-## Theme System
-
-Light and dark theme tokens are defined in `frontend/src/index.css`. The `useTheme` hook:
-
-- Uses the operating-system color preference on a first visit
-- Persists a manual selection in `localStorage`
-- Applies the active theme to the root document
-- Updates the browser color scheme and theme color
-
-## Liquid Glass-Inspired UI
-
-Reusable classes such as `glass-nav`, `glass-card`, `glass-button`, `glass-pill`, and `glass-modal` define the material consistently. A semi-opaque fallback is provided for browsers without `backdrop-filter`, and blur is reduced on smaller screens.
-
-## Featured Projects
-
-1. Location-Based Human–Leopard Conflict Alert System
-2. Loan Management & Operations System
-3. AI Study Notes RAG Assistant
-
-The wildlife project includes an accessible full-screen architecture document with detailed service, API, notification, and geographic-processing diagrams.
-
-## Local Development
-
-### Installation
-
-```bash
-cd frontend
+```sh
 npm install
+npm run dev
+npm run lint
+npm test
+npm run build
+npm run preview
 ```
 
-### Available Scripts
+To verify a build without changing an existing `dist/`, use an empty absolute temporary output directory. The build refuses to overwrite a nonempty custom output directory:
 
-```bash
-npm run dev      # Start the development server
-npm run lint     # Run ESLint
-npm run build    # Create a production build
-npm run preview  # Preview the production build
+```sh
+npm run build -- --outDir <absolute-temporary-directory>
+node scripts/verify-build.mjs <absolute-temporary-directory>
 ```
 
-## Production Build
+The build compiles the Vite client and a temporary server render, then writes the rendered React page into the generated HTML. React hydrates this markup in production. The temporary server renderer is removed after use; deployment remains ordinary static hosting.
 
-Vite writes the static production site to `frontend/dist`. The configured relative base supports static hosting while the canonical public URL remains the Vercel deployment.
+## Architecture
 
-## Editing Portfolio Content
+- React 19, Vite 7, Tailwind CSS 4, Framer Motion, and Lucide icons.
+- `frontend/src/content/portfolio.js`: professional identity, services, employment, education, contact information, and canonical settings.
+- `frontend/src/content/publicProjects.js`: explicit allowlist containing the three approved public case studies.
+- `frontend/src/content/seo.js`: metadata, Person/WebSite/Service structured data, robots.txt, sitemap.xml, and supplementary llms.txt.
+- `frontend/src/components/`: reusable service cards, company timeline, product highlight, public project cards, and page sections.
+- `frontend/src/projects/wildcat.jsx`: existing wildlife architecture document, loaded on request.
+- `frontend/scripts/build.mjs`: client build and static rendering.
+- `frontend/scripts/verify-build.mjs`: generated-content, navigation, structured-data, and local-asset checks.
 
-Personal information, navigation, services, principles, projects, experience, education, skills, and contact links are centralized in `frontend/src/content/portfolio.js`.
+There is no portfolio backend or contact submission service. Enquiries use the existing email address. Services and freelance experience are independent of the full-time company role.
 
-Keep factual claims verifiable. Do not add employment dates, employers, metrics, client names, testimonials, certifications, or project links unless they are confirmed for public use.
+## Public work
 
-## Adding or Updating Projects
+1. AI Website Research Agent — public personal project.
+2. AI Study Notes RAG Assistant — learning-focused public application.
+3. Location-Based Human–Leopard Conflict Alert System — collaborative contribution.
 
-Project cards are generated from `portfolioContent.projects.items`. Each entry should describe:
+Public repository links and factual descriptions are maintained in the allowlist. Do not import unpublished work into frontend source or attempt to protect it using a visual badge or hidden component.
 
-- The problem
-- The system that was built
-- The engineering contribution
-- Technical highlights
-- The verified technology stack
-- Public links only when they exist
+## Company product attribution
 
-Architecture documents can be connected in `frontend/src/components/Projects.jsx`. The existing wildlife document lives in `frontend/src/projects/wildcat.jsx` and contains trusted static HTML only; never pass user-controlled content into its HTML rendering path.
+Idasara Academy is highlighted as a product contributed to through employment at Idasara Digital (Pvt) Ltd. It is separate from personal projects and freelance services. Public product link: https://academy.idasara.org/
 
-## Accessibility
+## Content and privacy
 
-The portfolio includes semantic sections, visible keyboard focus, active-navigation state, reduced-motion handling, descriptive image text, keyboard-operable navigation, and focus management for the architecture dialog. New interactions should preserve keyboard access and meaningful labels.
+Keep employer dates, project status, collaboration credit, public links, and educational details accurate. Do not add unverified results, testimonials, client identities, or confidential implementation details. Review both source and generated assets before publication.
+
+Only approved public information belongs in metadata, structured data, alternate text, discovery files, and browser bundles. Perform confidential-name scans locally; do not commit sensitive terms as a public denylist.
+
+## Accessibility and themes
+
+The site includes a skip link, visible keyboard focus, native project disclosures, mobile navigation with Escape handling, and a modal with focus trapping and restoration. Light/dark preferences persist locally; a small initial theme script runs before paint. Essential content remains available without JavaScript in the production build.
+
+## Discoverability
+
+Build-time HTML exposes identity, services, projects, experience, and contact information without requiring a crawler to execute JavaScript. Metadata and discovery files derive from the same public content. The canonical URL remains unchanged. `llms.txt` is supplementary documentation and does not promise indexing or ranking.
+
+The social preview is `frontend/public/social-preview.png` (1200 × 630). Review it when professional positioning changes.
 
 ## Deployment
 
-The application is a static Vite site and can be deployed to Vercel or another static host. No server-side environment variables are required by the portfolio frontend. If external services are added later, never store private keys or service credentials in client-side code.
-
-## Maintenance Notes
-
-- Keep content in `portfolio.js` where practical.
-- Preserve the shared theme tokens and glass utilities rather than duplicating surface styles.
-- Keep project claims and URLs factual.
-- Run lint and a production build before deployment.
-- Review the architecture modal after changes to global styling or focus behavior.
+The output remains `frontend/dist`, compatible with existing static Vercel hosting. No new server or account is required. Do not publish until content and the generated build have been reviewed.

@@ -1,3 +1,4 @@
+import { Code2, FlaskConical, Network, NotebookPen, Smartphone } from "lucide-react";
 import {
   BriefcaseIcon,
   CloudIcon,
@@ -6,7 +7,8 @@ import {
   GithubIcon,
   GraduationIcon,
   LinkedinIcon,
-  MobileIcon,
+  FacebookIcon,
+  InstagramIcon,
   ServerIcon,
   SparkIcon,
   ToolsIcon,
@@ -22,8 +24,14 @@ export const iconMap = {
   tools: ToolsIcon,
   github: GithubIcon,
   linkedin: LinkedinIcon,
+  facebook: FacebookIcon,
+  instagram: InstagramIcon,
   briefcase: BriefcaseIcon,
   graduation: GraduationIcon,
-  mobile: MobileIcon,
+  mobile: Smartphone,
+  code: Code2,
+  network: Network,
+  research: FlaskConical,
+  writing: NotebookPen,
   workflow: WorkflowIcon,
 };

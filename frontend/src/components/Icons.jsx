@@ -1,3 +1,11 @@
+export function FacebookIcon({ className }) {
+  return <IconBase className={className}><path d="M14 21v-8h3l.5-4H14V7c0-1 .4-2 2-2h2V1.5A25 25 0 0 0 15 1c-3 0-5 2-5 5v3H7v4h3v8" /></IconBase>;
+}
+
+export function InstagramIcon({ className }) {
+  return <IconBase className={className}><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r=".6" fill="currentColor" /></IconBase>;
+}
+
 function IconBase({ children, className = "h-5 w-5" }) {
   return (
     <svg

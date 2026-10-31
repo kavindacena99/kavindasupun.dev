@@ -25,7 +25,7 @@ export default function Footer({ name, role, navItems, socialLinks, email }) {
             {socialLinks.map((link) => {
               const Icon = iconMap[link.icon];
               return (
-                <a key={link.label} href={link.href} target="_blank" rel="noreferrer" className="text-link">
+                <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer" className="text-link">
                   <Icon className="h-4 w-4" /> {link.label}
                 </a>
               );

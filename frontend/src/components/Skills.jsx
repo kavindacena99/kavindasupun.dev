@@ -12,7 +12,7 @@ export default function Skills({ content }) {
           description={content.description}
         />
 
-        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2">
           {content.groups.map((group) => {
             const Icon = iconMap[group.icon];
 

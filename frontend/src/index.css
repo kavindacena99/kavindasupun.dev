@@ -9,7 +9,7 @@
   --color-border-strong: rgba(47, 58, 51, 0.24);
   --color-text: #171918;
   --color-text-muted: #5f6661;
-  --color-text-soft: #747b77;
+  --color-text-soft: #56615a;
   --color-accent: #617467;
   --color-accent-strong: #40564a;
   --color-accent-soft: rgba(97, 116, 103, 0.12);
@@ -91,7 +91,7 @@ button {
   font: inherit;
 }
 
-:where(a, button):focus-visible {
+:where(a, button, summary):focus-visible {
   outline: 3px solid var(--color-accent);
   outline-offset: 3px;
 }
@@ -364,10 +364,6 @@ button {
   backdrop-filter: blur(18px) saturate(125%);
 }
 
-.project-card:not(.project-card--featured) {
-  grid-column: 1 / -1;
-}
-
 .project-label,
 .status-label,
 .featured-mark {
@@ -526,4 +522,68 @@ button {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Shared layout refinements keep the original sage and graphite identity. */
+.hero-name {
+  font-size: clamp(3.25rem, 7.4vw, 6.4rem);
+  line-height: 1.02;
+  letter-spacing: -0.065em;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 200;
+  padding: 0.85rem 1.25rem;
+  border-radius: 0.75rem;
+  background: var(--color-text);
+  color: var(--color-bg);
+  transform: translateY(-160%);
+}
+.skip-link:focus { transform: translateY(0); }
+
+.service-card { padding: clamp(1.5rem, 3vw, 2.25rem); }
+.service-index { color: var(--color-text-soft); font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+.service-cta { color: var(--color-accent-strong); text-decoration: underline; text-underline-offset: 0.25em; }
+.capability-list { list-style: none; padding-left: 0; }
+.capability-list li { position: relative; padding-left: 1.15rem; }
+.capability-list li::before { position: absolute; left: 0; top: 0.65rem; width: 0.3rem; height: 0.3rem; border-radius: 50%; background: var(--color-accent); content: ""; }
+
+.project-card { display: flex; flex-direction: column; min-width: 0; }
+.project-details { border-top: 1px solid var(--color-border); padding-top: 1.15rem; }
+.project-details summary { cursor: pointer; width: fit-content; min-height: 2.75rem; list-style: none; }
+.project-details summary::-webkit-details-marker { display: none; }
+.project-details summary span { transition: transform 180ms ease; }
+.project-details[open] summary span { transform: rotate(45deg); }
+
+.company-panel, .freelance-panel {
+  min-width: 0;
+  padding: clamp(1.35rem, 3vw, 2.25rem);
+  border: 1px solid var(--color-border);
+  border-radius: 1.5rem;
+  background: var(--color-surface);
+}
+.freelance-panel { background: var(--color-bg-secondary); border-top: 3px solid var(--color-accent); }
+.experience-timeline { padding-left: 0.5rem; list-style: none; }
+.timeline-entry { position: relative; margin-left: 0.35rem; padding: 0 0 2.25rem 1.8rem; border-left: 1px solid var(--color-border-strong); }
+.timeline-entry:last-child { padding-bottom: 0; border-left-color: transparent; }
+.timeline-dot { position: absolute; left: -0.3rem; top: 0.45rem; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--color-text-soft); box-shadow: 0 0 0 5px var(--color-surface); }
+.timeline-entry--current .timeline-dot { background: var(--color-accent-strong); }
+.current-label { border-radius: 999px; background: var(--color-accent-soft); color: var(--color-accent-strong); padding: 0.25rem 0.65rem; font-size: 0.7rem; font-weight: 700; }
+.employment-product { margin-top: 1rem; padding: 1rem 1.15rem; border-left: 2px solid var(--color-accent); background: var(--color-bg-secondary); border-radius: 0 0.75rem 0.75rem 0; }
+.academy-panel { padding: clamp(1.5rem, 4vw, 3.25rem); border-block: 1px solid var(--color-border-strong); background: var(--color-accent-soft); }
+.academy-symbol { align-items: center; justify-content: center; width: 9rem; height: 9rem; border: 1px solid var(--color-border-strong); border-radius: 50%; color: var(--color-accent-strong); }
+.academy-symbol svg { width: 4rem; height: 4rem; }
+
+@media (min-width: 1024px) {
+  .project-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .project-card { padding: 1.65rem; }
+}
+@media (max-width: 639px) {
+  .fact-row { grid-template-columns: 5rem minmax(0, 1fr); gap: 0.75rem; }
+  .timeline-entry { padding-left: 1.25rem; }
+  .company-panel .glass-icon { display: none; }
+  .text-link, footer nav a { min-height: 2.75rem; }
 }

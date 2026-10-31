@@ -1,12 +1,13 @@
-import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import Wildcat from "../projects/wildcat";
 import AnimatedSection from "./AnimatedSection";
 import { ArrowUpRightIcon } from "./Icons";
 import SectionHeading from "./SectionHeading";
 
+const Wildcat = lazy(() => import("../projects/wildcat"));
+
 function ArchitectureDoc({ project }) {
-  if (project.architecture) {
+  if (project.architecture === "wildlife") {
     return <Wildcat />;
   }
 
@@ -23,6 +24,7 @@ function ArchitectureModal({ title, onClose, children }) {
     const previousFocus = document.activeElement;
     const appRoot = document.getElementById("root");
     const previousOverflow = document.body.style.overflow;
+    const previousInert = appRoot?.inert ?? false;
 
     document.body.style.overflow = "hidden";
     if (appRoot) appRoot.inert = true;
@@ -56,7 +58,7 @@ function ArchitectureModal({ title, onClose, children }) {
     document.addEventListener("keydown", handleKeyDown);
     return () => {
       document.body.style.overflow = previousOverflow;
-      if (appRoot) appRoot.inert = false;
+      if (appRoot) appRoot.inert = previousInert;
       document.removeEventListener("keydown", handleKeyDown);
       previousFocus?.focus?.();
     };
@@ -90,67 +92,35 @@ function ArchitectureModal({ title, onClose, children }) {
 }
 
 function ProjectCard({ project, onOpenArchitecture }) {
-  const [isExpanded, setIsExpanded] = useState(false);
-
   return (
-    <article className={`project-card ${project.featured ? "project-card--featured" : ""}`}>
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="flex flex-wrap gap-2">
-          <span className="project-label">{project.category}</span>
-          <span className="status-label">{project.status}</span>
-          {project.privacy ? <span className="status-label">{project.privacy}</span> : null}
-        </div>
-        {project.featured ? <span className="featured-mark">Featured</span> : null}
+    <article id={project.id} className="project-card scroll-mt-28">
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="project-label">{project.category}</span>
+        <span className="status-label">{project.status}</span>
       </div>
-
-      <h3 className="mt-6 max-w-2xl font-display text-2xl font-semibold leading-tight tracking-[-0.035em] text-[var(--color-text)] sm:text-3xl">
-        {project.title}
-      </h3>
-      <p className="mt-4 max-w-3xl text-base leading-7 text-[var(--color-text-muted)]">
-        {project.summary}
-      </p>
-
-      <div className="mt-7 grid gap-5 sm:grid-cols-2">
-        <div>
-          <p className="detail-label">The problem</p>
-          <p className="mt-2 text-sm leading-7 text-[var(--color-text-muted)]">{project.problem}</p>
+      <h3 className="mt-5 max-w-3xl font-display text-2xl font-semibold leading-tight tracking-tight sm:text-3xl">{project.title}</h3>
+      <p className="mt-3 text-sm font-semibold text-[var(--color-accent-strong)]">{project.contributionLabel}</p>
+      <p className="mt-4 max-w-3xl leading-8 text-[var(--color-text-muted)]">{project.summary}</p>
+      <ul className="mt-5 flex flex-wrap gap-2" aria-label="Technology stack">
+        {project.stack.map((tech) => <li key={tech} className="tech-pill">{tech}</li>)}
+      </ul>
+      <details className="project-details mt-6">
+        <summary className="text-link" aria-label={"Engineering details for " + project.title}>Engineering details <span aria-hidden="true">+</span></summary>
+        <div className="mt-5 grid gap-5 sm:grid-cols-2">
+          <div><h4 className="detail-label">The problem</h4><p className="mt-2 text-sm leading-7 text-[var(--color-text-muted)]">{project.problem}</p></div>
+          <div><h4 className="detail-label">The implementation</h4><p className="mt-2 text-sm leading-7 text-[var(--color-text-muted)]">{project.solution}</p></div>
         </div>
-        <div>
-          <p className="detail-label">The system</p>
-          <p className="mt-2 text-sm leading-7 text-[var(--color-text-muted)]">{project.solution}</p>
-        </div>
-      </div>
-
-      <div className="mt-7 flex flex-wrap gap-2">
-        {project.engineeringHighlights.map((highlight) => (
-          <span key={highlight} className="engineering-tag">{highlight}</span>
-        ))}
-      </div>
-
-      {isExpanded ? (
-        <div className="mt-7 border-t border-[var(--color-border)] pt-6">
-          <p className="detail-label">My engineering contribution</p>
+        <div className="mt-5 border-t border-[var(--color-border)] pt-5">
+          <h4 className="detail-label">My contribution</h4>
           <p className="mt-2 text-sm leading-7 text-[var(--color-text-muted)]">{project.contribution}</p>
-          <div className="mt-5 flex flex-wrap gap-2" aria-label="Technology stack">
-            {project.stack.map((tech) => <span key={tech} className="tech-pill">{tech}</span>)}
-          </div>
+          <ul className="mt-4 flex flex-wrap gap-2">{project.engineeringHighlights.map((item) => <li key={item} className="engineering-tag">{item}</li>)}</ul>
         </div>
-      ) : null}
-
-      <div className="mt-8 flex flex-wrap items-center gap-3">
-        <button type="button" onClick={() => setIsExpanded((value) => !value)} className="glass-button px-4 py-2.5" aria-expanded={isExpanded}>
-          {isExpanded ? "Show less" : "Engineering details"}
-        </button>
-        {project.links.github ? (
-          <a href={project.links.github} target="_blank" rel="noreferrer" className="text-link">
-            GitHub <ArrowUpRightIcon className="h-4 w-4" />
-          </a>
-        ) : null}
-        {project.architecture ? (
-          <button type="button" onClick={() => onOpenArchitecture(project)} className="architecture-trigger">
-            Explore Architecture <ArrowUpRightIcon className="h-4 w-4" />
-          </button>
-        ) : null}
+      </details>
+      <div className="mt-auto flex flex-wrap items-center gap-4 pt-7">
+        <a href={project.links.github} target="_blank" rel="noopener noreferrer" className="text-link service-cta" aria-label={"View on GitHub: " + project.title}>
+          View on GitHub <ArrowUpRightIcon className="h-4 w-4" />
+        </a>
+        {project.architecture === "wildlife" && <button type="button" onClick={() => onOpenArchitecture(project)} className="architecture-trigger">Explore Architecture <ArrowUpRightIcon className="h-4 w-4" /></button>}
       </div>
     </article>
   );
@@ -159,30 +129,20 @@ function ProjectCard({ project, onOpenArchitecture }) {
 export default function Projects({ content }) {
   const [activeProject, setActiveProject] = useState(null);
   const closeDoc = useCallback(() => setActiveProject(null), []);
-
   return (
     <AnimatedSection id="projects" className="section-shell">
       <div className="mx-auto max-w-6xl">
         <SectionHeading eyebrow={content.eyebrow} title={content.title} description={content.description} />
-        <div className="grid gap-6 lg:grid-cols-2">
-          {content.items.map((project) => (
-            <ProjectCard
-              key={project.title}
-              project={project}
-              onOpenArchitecture={setActiveProject}
-            />
-          ))}
+        <div className="project-grid grid gap-6">
+          {content.items.map((project) => <ProjectCard key={project.id} project={project} onOpenArchitecture={setActiveProject} />)}
         </div>
       </div>
-
-      {activeProject
-        ? createPortal(
-            <ArchitectureModal title={activeProject.title} onClose={closeDoc}>
-              <ArchitectureDoc project={activeProject} />
-            </ArchitectureModal>,
-            document.body,
-          )
-        : null}
+      {activeProject ? createPortal(
+        <ArchitectureModal title={activeProject.title} onClose={closeDoc}>
+          <Suspense fallback={<p role="status" className="p-8">Loading architecture document…</p>}><ArchitectureDoc project={activeProject} /></Suspense>
+        </ArchitectureModal>,
+        document.body,
+      ) : null}
     </AnimatedSection>
   );
 }

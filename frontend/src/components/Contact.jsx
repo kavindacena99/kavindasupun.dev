@@ -1,6 +1,7 @@
 import AnimatedSection from "./AnimatedSection";
 import { ArrowUpRightIcon, MailIcon, MapPinIcon } from "./Icons";
 import { iconMap } from "./iconMap";
+import { contactHref } from "../content/portfolio";
 
 export default function Contact({ content }) {
   return (
@@ -16,14 +17,14 @@ export default function Contact({ content }) {
           </p>
 
           <div className="mt-9 flex flex-wrap gap-3">
-            <a href={`mailto:${content.email}?subject=Project%20discussion`} className="button-primary">
+            <a href={contactHref()} className="button-primary">
               <MailIcon className="h-4 w-4" />
-              Discuss a Project
+              Start a Project
             </a>
             {content.socialLinks.map((link) => {
               const Icon = iconMap[link.icon];
               return (
-                <a key={link.label} href={link.href} target="_blank" rel="noreferrer" className="glass-button">
+                <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer" className="glass-button">
                   <Icon className="h-4 w-4" />
                   {link.label}
                   <ArrowUpRightIcon className="h-4 w-4" />
@@ -31,6 +32,7 @@ export default function Contact({ content }) {
               );
             })}
           </div>
+          <p className="mt-6 max-w-2xl text-sm leading-7 text-[var(--color-text-muted)]">{content.prompt}</p>
 
           <div className="mt-8 flex flex-wrap gap-x-7 gap-y-3 text-sm text-[var(--color-text-soft)]">
             <a href={`mailto:${content.email}`} className="text-link">{content.email}</a>

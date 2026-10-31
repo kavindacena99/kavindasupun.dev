@@ -1,16 +1,14 @@
 import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import "./index.css";
 import App from "./App";
 
 const rootElement = document.getElementById("root");
+if (!rootElement) throw new Error("Root element #root was not found.");
 
-if (!rootElement) {
-  throw new Error("Root element #root was not found.");
+const application = <StrictMode><App /></StrictMode>;
+if (rootElement.childElementCount > 0) {
+  hydrateRoot(rootElement, application);
+} else {
+  createRoot(rootElement).render(application);
 }
-
-createRoot(rootElement).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-);

@@ -7,6 +7,7 @@ import Footer from "./components/Footer";
 import Hero from "./components/Hero";
 import Navbar from "./components/Navbar";
 import Projects from "./components/Projects";
+import ProductHighlight from "./components/ProductHighlight";
 import Services from "./components/Services";
 import Skills from "./components/Skills";
 import { portfolioContent } from "./content/portfolio";
@@ -14,7 +15,7 @@ import useTheme from "./hooks/useTheme";
 
 function App() {
   const { isDark, toggleTheme } = useTheme();
-  const [activeSection, setActiveSection] = useState("home");
+  const [activeSection, setActiveSection] = useState(null);
 
   useEffect(() => {
     const sectionIds = portfolioContent.navigation.map((item) => item.sectionId);
@@ -71,6 +72,7 @@ function App() {
 
   return (
     <div className="min-h-screen bg-[var(--color-bg)] text-[var(--color-text)] transition-colors duration-300">
+      <a href="#main-content" className="skip-link">Skip to main content</a>
       <div className="site-ambient" aria-hidden="true" />
 
       <Navbar
@@ -81,13 +83,14 @@ function App() {
         onToggleTheme={toggleTheme}
       />
 
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <Hero profile={portfolioContent.profile} contact={portfolioContent.contact} />
-        <About content={portfolioContent.profile.about} />
         <Services content={portfolioContent.services} />
         <Projects content={portfolioContent.projects} />
-        <Experience content={portfolioContent.experience} />
+        <Experience content={portfolioContent.experience} product={portfolioContent.academy} />
+        <ProductHighlight product={portfolioContent.academy} />
         <Skills content={portfolioContent.skillGroups} />
+        <About content={portfolioContent.profile.about} />
         <Education content={portfolioContent.education} />
         <Contact content={portfolioContent.contact} />
       </main>

@@ -2,57 +2,31 @@ import { useLayoutEffect, useState } from "react";
 
 const STORAGE_KEY = "portfolio-theme";
 
-function readStoredTheme() {
+function preferredTheme() {
   try {
-    return window.localStorage.getItem(STORAGE_KEY);
-  } catch {
-    return null;
-  }
-}
-
-function getPreferredTheme() {
-  try {
-    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  } catch {
-    return "dark";
-  }
-}
-
-function getInitialTheme() {
-  if (typeof window === "undefined") {
-    return "dark";
-  }
-
-  const savedTheme = readStoredTheme();
-  if (savedTheme === "light" || savedTheme === "dark") {
-    return savedTheme;
-  }
-
-  return getPreferredTheme();
+    const saved = window.localStorage.getItem(STORAGE_KEY);
+    if (saved === "light" || saved === "dark") return saved;
+  } catch { /* Storage is optional. */ }
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
 export default function useTheme() {
-  const [theme, setTheme] = useState(getInitialTheme);
+  // A deterministic first render matches the static HTML during hydration.
+  const [theme, setTheme] = useState(null);
+
+  useLayoutEffect(() => { setTheme(preferredTheme()); }, []);
 
   useLayoutEffect(() => {
+    if (!theme) return;
     document.documentElement.dataset.theme = theme;
     document.documentElement.style.colorScheme = theme;
-    document
-      .querySelector('meta[name="theme-color"]')
-      ?.setAttribute("content", theme === "dark" ? "#101211" : "#F6F6F3");
-
-    try {
-      window.localStorage.setItem(STORAGE_KEY, theme);
-    } catch {
-      // Ignore storage failures so theme persistence cannot break rendering.
-    }
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#101211" : "#F6F6F3");
+    try { window.localStorage.setItem(STORAGE_KEY, theme); } catch { /* Storage is optional. */ }
   }, [theme]);
 
   return {
-    theme,
+    theme: theme || "light",
     isDark: theme === "dark",
-    toggleTheme: () => {
-      setTheme((currentTheme) => (currentTheme === "dark" ? "light" : "dark"));
-    },
+    toggleTheme: () => setTheme((current) => current === "dark" ? "light" : "dark"),
   };
 }
