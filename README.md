@@ -2,7 +2,7 @@
 
 Personal portfolio for Kavinda Supun Dissanayake, a Software Engineer at Idasara Digital (Pvt) Ltd and independent AI Engineer in Sri Lanka.
 
-Canonical website: https://kavindasupun-dev.vercel.app/
+Canonical website: https://www.kavindasupun.dev/
 
 ## Local development
 
@@ -80,10 +80,10 @@ The social preview is `frontend/public/social-preview.png` (1200 × 630). Review
 
 ## Canonical domain and discovery checks
 
-The default build uses the current Vercel origin. For a local rehearsal in PowerShell, run these commands in a fresh terminal under `frontend/`. Use an empty output folder.
+The default build uses the www custom domain. For a local rehearsal in PowerShell, run these commands in a fresh terminal under `frontend/`. Use an empty output folder.
 
 ```powershell
-$env:PORTFOLIO_ORIGIN = "https://kavindasupun.dev/"
+$env:PORTFOLIO_ORIGIN = "https://www.kavindasupun.dev/"
 npm run build -- --outDir node_modules/domain-preview
 node scripts/verify-build.mjs node_modules/domain-preview
 Remove-Item Env:PORTFOLIO_ORIGIN

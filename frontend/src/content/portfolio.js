@@ -2,7 +2,7 @@ import { publicProjects } from "./publicProjects.js";
 
 const origin =
   globalThis.process?.env?.PORTFOLIO_ORIGIN ||
-  "https://kavindasupun-dev.vercel.app/";
+  "https://www.kavindasupun.dev/";
 const canonical = new URL(origin);
 if (
   canonical.protocol !== "https:" ||
