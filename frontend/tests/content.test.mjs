@@ -88,7 +88,7 @@ test("discovery assets consistently use the existing canonical domain and public
   assert.equal(
     site.url,
     new URL(
-      process.env.PORTFOLIO_ORIGIN || "https://kavindasupun-dev.vercel.app/",
+      process.env.PORTFOLIO_ORIGIN || "https://www.kavindasupun.dev/",
     ).href,
   );
   assert.ok(files["robots.txt"].includes("Allow: /"));
