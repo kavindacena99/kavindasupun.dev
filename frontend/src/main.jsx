@@ -6,7 +6,12 @@ import App from "./App";
 const rootElement = document.getElementById("root");
 if (!rootElement) throw new Error("Root element #root was not found.");
 
-const application = <StrictMode><App /></StrictMode>;
+const path = location.pathname.replace(/index\.html$/, "");
+const application = (
+  <StrictMode>
+    <App path={path} />
+  </StrictMode>
+);
 if (rootElement.childElementCount > 0) {
   hydrateRoot(rootElement, application);
 } else {
