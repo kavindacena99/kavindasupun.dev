@@ -1,5 +1,5 @@
 import { motion as Motion, useReducedMotion } from "framer-motion";
-import portrait from "../assets/dp.jpg";
+import portrait from "../assets/portrait.jpg";
 import { ArrowUpRightIcon, MapPinIcon } from "./Icons";
 import { iconMap } from "./iconMap";
 
