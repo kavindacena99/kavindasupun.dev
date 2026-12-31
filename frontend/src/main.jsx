@@ -1,4 +1,5 @@
 import { StrictMode } from "react";
+import { SpeedInsights } from "@vercel/speed-insights/react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import "./index.css";
 import App from "./App";
@@ -10,6 +11,7 @@ const path = location.pathname.replace(/index\.html$/, "");
 const application = (
   <StrictMode>
     <App path={path} />
+    <SpeedInsights />
   </StrictMode>
 );
 if (rootElement.childElementCount > 0) {
