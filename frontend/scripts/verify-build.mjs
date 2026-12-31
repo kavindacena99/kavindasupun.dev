@@ -52,6 +52,7 @@ for (const [path, page] of Object.entries(routes)) {
     1,
   );
   assert(html.includes("mailto:" + data.contact.email));
+  assert(html.includes("mailto:" + data.contact.alternateEmail));
 }
 for (const id of [
   "services",

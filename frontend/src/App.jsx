@@ -494,7 +494,10 @@ export default function App({ path }) {
       </main>
       <footer>
         <b>{profile.name}</b>
-        <a href={"mailto:" + contact.email}>{contact.email}</a>
+        <div className="footer-emails">
+          <a href={"mailto:" + contact.email}>{contact.email}</a>
+          <a href={"mailto:" + contact.alternateEmail}>{contact.alternateEmail}</a>
+        </div>
         {contact.socialLinks.map((link) => (
           <a href={link.href} key={link.label}>
             {link.label}

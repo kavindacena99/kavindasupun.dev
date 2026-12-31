@@ -355,7 +355,8 @@ export const portfolioContent = {
       "Tell me about your idea, the problem you’re solving, and the kind of support you need. I welcome suitable software development, AI, machine learning, and research engineering enquiries, including remote collaboration.",
     prompt:
       "A short brief, your preferred timeline, and any existing application or technical requirements are a useful starting point.",
-    email: "kavindach4@gmail.com",
+    email: "hello@kavindasupun.dev",
+    alternateEmail: "kavindach4@gmail.com",
     location: "Sri Lanka",
     socialLinks: [
       {
